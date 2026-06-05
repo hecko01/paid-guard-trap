@@ -1,0 +1,10 @@
+ethereum_rpc = "https://ethereum-hoodi-rpc.publicnode.com"
+eth_chain_id = 560048
+
+[traps.paid_guard_trap]
+path = "./drosera-manifest.json"
+response_contract = "0x398d9888b6417B77d5246a7a9ba21c75fc737B21"
+response_function = "triggerEmergencyStop()"
+cooldown_period_blocks = 10
+min_number_of_operators = 3
+max_number_of_operators = 5

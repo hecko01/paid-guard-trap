@@ -1,0 +1,61 @@
+{
+  "name": "PAID Network Admin/Mint Guard Trap",
+  "version": "1.0.0",
+  "network": {
+    "name": "hoodi-testnet",
+    "chainId": 560048,
+    "rpcUrl": "https://ethereum-hoodi-rpc.publicnode.com"
+  },
+  "components": {
+    "targetToken": "0xd02F1a8e5697Bee8C219277DF50F230e90694eC8",
+    "trapContract": "0x33818c511d73CaB34848fedBD943f3e9dDeC9eb2",
+    "responseContract": "0x398d9888b6417B77d5246a7a9ba21c75fc737B21"
+  },
+  "monitoring": {
+    "metric": "PrivilegeEscalation",
+    "strategy": "PureMemoryValidation",
+    "payloadSize": 64,
+    "expectedOutputs": {
+      "healthy": "0x53544154455f4845414c54485900000000000000000000000000000000000000"
+    }
+  },
+  "abi": [
+    {
+      "inputs": [],
+      "name": "collect",
+      "outputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "trapId",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "bytes",
+          "name": "data",
+          "type": "bytes"
+        }
+      ],
+      "name": "shouldRespond",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "pure",
+      "type": "function"
+    }
+  ]
+}
